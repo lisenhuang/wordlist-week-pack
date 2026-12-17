@@ -1,0 +1,5 @@
+auth.json
+.codex/
+__pycache__/
+*.log
+.env

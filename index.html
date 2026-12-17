@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordList Week Pack</title>
+<style>
+:root{
+  --ink:#192f39;--muted:#627480;--teal:#007f78;--deep:#006c66;--mint:#e5f7f3;
+  --line:#dce5e7;--amber:#ffbf40;--radius:17px;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  color:var(--ink);background:#f5f8f9;font-size:14px;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:background .15s,color .15s,box-shadow .15s,transform .15s}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #22b4a645;outline-offset:2px}
+svg{display:block;flex-shrink:0}
+.icon{width:1.28em;height:1.28em;stroke-width:1.9;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.wrap{width:min(1328px,92%);margin:auto}
+.site-head{background:#fff;border-bottom:1px solid var(--line)}
+.site-head .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.site-head .wrap{height:78px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-1px;font-size:24px;line-height:1.15}
+.brand span span{color:var(--teal)}
+.brand svg{width:45px;height:45px}
+.tools{display:flex;align-items:center;gap:28px}
+#help{color:#4f636d;font-weight:570}
+#help .icon{width:19px;height:19px}
+.primary,.gold{font-size:15px;min-height:46px;border-radius:10px;padding:0 20px;font-weight:700;letter-spacing:-.18px}
+.primary{background:var(--teal);color:white;box-shadow:0 2px 3px #005f5818}
+.primary:hover{background:var(--deep)}
+.gold{background:var(--amber);color:#322813;box-shadow:inset 0 -1px 0 #a665001c,0 2px 3px #975b0010}
+.gold:hover{background:#ffb523}
+.gold .icon{width:21px;height:21px}
+#print{min-height:43px;font-size:14px}
+main{display:grid;grid-template-columns:clamp(354px,29.5%,392px) minmax(0,1fr);gap:26px;align-items:start;padding:28px 0 42px}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 8px #213f4612,0 1px 2px #213f4604;min-width:0}
+.builder{padding:23px 24px 24px}
+h2{font-size:21px;letter-spacing:-.75px;font-weight:760;display:flex;align-items:center;gap:10px;line-height:1.35}
+h2 .icon{color:var(--teal);width:23px;height:23px;stroke-width:2.1}
+.subtle{font-size:13px;color:var(--muted);gap:6px;font-weight:550}
+.subtle:hover,#help:hover,.plain:hover{color:var(--teal)}
+.mode{padding:4px;margin:20px 0;display:flex;background:#f0f4f5;border-radius:11px;gap:2px}
+.mode button{flex:1;min-height:37px;gap:7px;color:#576a75;font-size:13.5px;border-radius:8px}
+.mode [aria-pressed=true]{background:white;box-shadow:0 1px 4px #25424f24;color:var(--teal)}
+.mode button:hover,.count button:hover{color:var(--teal)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.label,label{display:block;font-weight:650;font-size:13.5px;line-height:20px}
+.select{position:relative;display:flex;align-items:center;margin-top:7px}
+select,textarea,.count button{border:1px solid #cfdbdf;border-radius:9px;width:100%;background:#fff;box-shadow:0 1px 2px #19333a06}
+select{appearance:none;height:42px;padding:0 30px 0 12px;font-weight:500;font-size:14px}
+.select .icon{position:absolute;right:11px;pointer-events:none;width:16px;height:16px;color:#425a65;stroke-width:2.1}
+.select .lead{left:12px;right:auto;width:17px;height:17px;color:var(--teal)}
+.select .lead+select{padding-left:36px}
+select:hover,textarea:hover,.count button:hover{border-color:#89adae}
+.count-field{margin:16px 0 18px}
+.count{display:flex;gap:9px;margin-top:7px}
+.count button{flex:1;min-height:38px;font-weight:600}
+.count button[aria-pressed=true]{color:var(--deep);border:1.5px solid var(--teal);box-shadow:inset 0 0 0 .5px var(--teal);background:var(--mint);font-weight:730}
+.builder .gold,.builder .primary{width:100%}
+.hint{color:var(--muted);font-size:12px;line-height:1.5;margin-top:7px}
+.ai-hint{display:flex;gap:6px;align-items:flex-start;font-size:11.8px;margin:10px 1px 0}
+.ai-hint .icon{margin-top:2px;width:14px;height:14px}
+.words-field{margin-top:20px}
+.words-field label{font-size:15px;letter-spacing:-.25px;font-weight:700}
+.badge{display:inline-block;background:var(--mint);border-radius:20px;color:var(--deep);font-size:12px;font-weight:650;padding:3px 10px;line-height:1.45;letter-spacing:0}
+.word-tools{display:flex;align-items:center;gap:11px}
+#clear{font-size:12.5px}
+textarea{margin:9px 0 0;display:block;font-size:14px;line-height:1.69;resize:vertical;padding:10px 12px;min-height:102px;height:119px;color:#304751;scrollbar-width:thin}
+textarea::placeholder{color:#778894}
+.error{color:#b33322;font-weight:550}
+textarea[aria-invalid=true]{border-color:#b33322}
+.settings{margin:20px 0 21px;border-top:1px solid var(--line);padding-top:19px}
+#make .icon{margin-left:3px}
+.preview{overflow:hidden;container-type:inline-size}
+.preview-head{padding:22px 25px 14px}
+.preview-head h2{gap:12px}
+.preview-tools,.switch{display:flex;align-items:center}
+.switch{color:#405560;font-size:13.5px;font-weight:550;gap:10px}
+.track{width:35px;height:20px;border-radius:20px;background:#c4d0d5;padding:3px;transition:background .18s}
+.track:before{content:"";width:14px;height:14px;display:block;background:white;border-radius:50%;box-shadow:0 1px 3px #1234;transition:transform .18s}
+.switch[aria-checked=true] .track{background:var(--teal)}
+.switch[aria-checked=true] .track:before{transform:translateX(15px)}
+.divider{height:22px;width:1px;background:var(--line);margin:0 14px 0 20px}
+.plain{width:32px;height:32px;border-radius:6px;color:#506571}
+.plain:hover{background:#f2f8f8}
+.plain .icon{width:19px;height:19px}
+.tabs{display:flex;padding:0 18px;justify-content:space-between;box-shadow:inset 0 -1px var(--line)}
+.tabs button{position:relative;min-height:49px;gap:7px;font-size:13.5px;letter-spacing:-.18px;color:#596b76;padding:0 8px;font-weight:570}
+.tabs button:hover,.tabs [aria-selected=true]{color:var(--teal)}
+.tabs [aria-selected=true]{font-weight:710}
+.tabs [aria-selected=true]:after{content:"";background:var(--teal);width:100%;height:3px;border-radius:3px 3px 0 0;position:absolute;left:0;bottom:0}
+.tabs .icon{width:18px;height:18px}
+.stage{display:grid;grid-template-columns:1fr min(76%,610px) 1fr;align-items:center;padding:30px 0 32px;background:radial-gradient(#bfd7d7a8 .85px,transparent 1px) 0 0/17px 17px,#e9f2f2}
+.nav-btn{width:40px;height:40px;background:#fff;border:1px solid #d8e5e5;border-radius:50%;justify-self:center;color:#334f58;box-shadow:0 2px 5px #24484a14}
+.nav-btn:hover{color:var(--teal);box-shadow:0 3px 10px #24484a26}
+.nav-btn .icon{width:21px;height:21px;stroke-width:2.15}
+#pages{min-width:0}
+.paper{display:none;position:relative;container-type:inline-size;aspect-ratio:210/297;background:white;border-radius:4px;box-shadow:0 4px 14px #29484d1a,0 1px 4px #29484d18;overflow:hidden;color:#203340;font-family:Arial,sans-serif}
+.paper.current{display:block}
+.letter .paper{aspect-ratio:8.5/11}
+.sheet{position:absolute;inset:6.2cqw 7.3cqw 4cqw;display:flex;flex-direction:column}
+.sheet-head{position:relative}
+.art{width:33cqw;height:25cqw;position:absolute;right:-1.4cqw;top:-1.3cqw}
+.kicker{font:750 1.92cqw/1.1 system-ui,sans-serif;letter-spacing:.21cqw;color:#007e75;display:flex;align-items:center;gap:1.25cqw;text-transform:uppercase;height:4cqw}
+.kicker .icon{width:3.35cqw;height:3.35cqw}
+.key-tag{color:#93600d;font-weight:700;letter-spacing:.1cqw;display:none}
+.show-key .key-tag{display:inline}
+.sheet h3{display:inline-block;position:relative;font:830 6.5cqw/1.23 system-ui,sans-serif;letter-spacing:-.31cqw;margin:1cqw 0 4.7cqw;color:#172f39}
+.sheet h3.long{font-size:5.6cqw;line-height:1.43}
+.underline{width:57%;height:1.9cqw;position:absolute;right:0;bottom:-.9cqw}
+.identity{display:flex;gap:3cqw;font-size:2.27cqw;color:#31444e;font-weight:600;width:60%}
+.identity span{flex:1;display:flex;gap:1cqw}
+.identity span:first-child{flex:1.42}
+.identity span:after{content:"";border-bottom:.16cqw solid #82959b;flex:1}
+.instruction{font-size:2.55cqw;line-height:1.35;margin:5.1cqw 0 3.2cqw;color:#354954}
+.activity{flex:1;display:flex;flex-direction:column;min-height:0}
+.sheet-foot{margin-top:3.5cqw;border-top:.17cqw solid #d9e4e5;padding-top:2cqw;color:#60747b;font:550 1.8cqw/1.2 system-ui,sans-serif;display:flex;justify-content:space-between}
+.puzzle{width:77cqw;height:77cqw;border:.28cqw solid #88c7bf;border-radius:2.1cqw;margin:auto;display:grid;padding:1.8cqw;grid-template-columns:repeat(var(--size),1fr);grid-template-rows:repeat(var(--size),1fr);font:650 calc(38cqw / var(--size))/1 Arial,sans-serif}
+.puzzle span{display:grid;place-items:center;border-radius:.75cqw}
+.show-key .found{background:#ffe093;color:#33290e}
+.bank{display:grid;grid-template-columns:repeat(4,1fr);gap:1.45cqw 1cqw;margin:3.6cqw 0 0 1cqw;font:550 2.45cqw/1.15 system-ui,sans-serif}
+.bank span{display:flex;align-items:center;gap:1.15cqw}
+.bank span:before{content:"";border:.19cqw solid #8ba8a7;border-radius:.55cqw;width:2cqw;height:2cqw;flex:none}
+.letter .puzzle{width:67cqw;height:67cqw}
+.letter .instruction{margin:4cqw 0 2.6cqw}
+.letter .bank{margin-top:2.8cqw}
+.letter .sheet-foot{margin-top:3cqw}
+.cards,.lines,.traces{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--rows),1fr);grid-auto-flow:column;gap:0 5cqw}
+.cards{border:0.2cqw dashed #88a9a7;gap:0;grid-auto-flow:row}
+.card{display:grid;place-items:center;font:700 4cqw/1.1 system-ui,sans-serif;border-bottom:.2cqw dashed #88a9a7;color:#1b4345}
+.card:nth-child(odd){border-right:.2cqw dashed #88a9a7}
+.card:nth-last-child(-n+2){border-bottom:none}
+.exercise{display:flex;flex-direction:column;justify-content:center;gap:1cqw;font-size:3.2cqw}
+.prompt{display:flex;align-items:baseline;gap:1.6cqw;font-weight:bold}
+.num{color:#00837c;font-size:2.45cqw;font-weight:700;min-width:3.8cqw}
+.line{border-bottom:.16cqw solid #869eaa;flex:1;min-height:3.6cqw;line-height:1.15}
+.exercise .line{flex:none;margin-left:5.4cqw}
+.solution{visibility:hidden;color:#08766f;font-weight:600}
+.show-key .solution{visibility:visible}
+.test-row{display:flex;align-items:baseline;gap:1cqw;align-self:center;font-size:3.5cqw}
+.traces{align-items:center}
+.trace{color:#c4cbcd;line-height:1.35;border-bottom:.17cqw solid #9fb1ba;position:relative}
+.trace:before{content:"";position:absolute;top:47%;left:0;right:0;border-top:.14cqw dashed #d1dbde;z-index:-1}
+.sheet{isolation:isolate}
+.letter .compact .puzzle{width:64cqw;height:64cqw}
+.compact .bank{row-gap:1cqw}
+.expanded{position:fixed;inset:0;border-radius:0;z-index:3;overflow:auto}
+.expanded .stage{grid-template-columns:1fr min(80%,815px) 1fr;min-height:calc(100dvh - 116px)}
+.expanded .tabs,.expanded .preview-head{max-width:1040px;margin:auto}
+body:has(.expanded),body:has(dialog[open]){overflow:hidden}
+dialog{width:min(440px,92vw);padding:27px;border:0;border-radius:18px;color:var(--ink);box-shadow:0 20px 65px #122c3655}
+dialog::backdrop{background:#142d3980}
+dialog ol{padding-left:20px}
+dialog li{padding-left:6px;margin:15px 0;line-height:1.55}
+dialog p{line-height:1.5;color:var(--muted)}
+dialog .primary{width:100%;margin-top:20px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#163d40;color:white;border-radius:12px;padding:13px 20px;font-size:14px;box-shadow:0 4px 20px #112c3530;z-index:4;max-width:90vw;text-align:center}
+@container (max-width:790px){
+  .tabs{padding:0 14px}
+  .tabs button{padding:0 4px;gap:5px;font-size:13px}
+}
+@container (max-width:707px){
+  .tabs button{flex-direction:column;gap:5px;font-size:12px;padding:7px 3px 11px}
+  .stage{grid-template-columns:1fr 80% 1fr;padding:22px 0}
+  .nav-btn{width:34px;height:34px}
+}
+@container (max-width:540px){
+  .preview-head{padding:16px 13px 12px}
+  .preview-head h2{font-size:17px;gap:6px}
+  .preview-head .badge{display:none}
+  .switch{font-size:12px;gap:6px}
+  .divider{margin:0 4px 0 9px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:0 7px 8px;gap:2px}
+  .tabs button{min-height:36px;flex-direction:row;font-size:11.5px;padding:6px 1px;gap:4px}
+  .tabs .icon{width:15px;height:15px}
+  .tabs [aria-selected=true]{background:var(--mint);border-radius:7px}
+  .tabs [aria-selected=true]:after{display:none}
+  .stage,.expanded .stage{grid-template-columns:1fr 1fr;gap:14px;padding:14px;min-height:0}
+  #pages{grid-column:1/-1;grid-row:1}
+  .nav-btn{width:38px;height:38px}
+  #prev{justify-self:end}
+  #next{justify-self:start}
+}
+@media(max-width:1160px){
+  .wrap{width:94%}
+  main{gap:18px;grid-template-columns:335px minmax(0,1fr)}
+  .builder{padding:19px}
+  .fields{gap:10px}
+  select{font-size:13.5px;padding-right:24px}
+  .select .lead{left:9px}
+  .select .lead+select{padding-left:30px}
+  .select .icon:not(.lead){right:7px}
+}
+@media(max-width:900px){
+  .wrap{width:min(690px,94%)}
+  main{grid-template-columns:1fr;padding-top:18px}
+  .site-head .wrap{height:68px}
+  .tools{gap:14px}
+  #help span{display:none}
+  #help{width:32px;height:40px}
+  .brand{font-size:21px;gap:7px}
+  .brand svg{width:38px;height:38px}
+  .mode{margin:16px 0}
+  .words-field{margin-top:16px}
+  .settings{margin:17px 0;padding-top:16px}
+  #print{padding:0 14px}
+}
+@media(max-width:540px){
+  .wrap{width:calc(100% - 24px)}
+  .site-head .wrap{height:66px;gap:4px}
+  .brand{font-size:17px;letter-spacing:-.6px;line-height:1.02}
+  .brand span span{display:block}
+  .brand svg{width:35px;height:35px}
+  #print{font-size:12.5px;padding:0 10px;gap:6px;min-height:39px}
+  .tools{gap:5px}
+  .builder{padding:17px}
+  h2{font-size:19px}
+  textarea,select{font-size:16px}
+  select{font-size:14px}
+  .mode button{font-size:13px}
+  .ai-hint{font-size:11.5px}
+}
+@media(max-width:365px){
+  .brand svg{width:28px}
+  .select .lead{display:none}
+  .select .lead+select{padding-left:10px}
+  .mode button{font-size:12px;gap:4px}
+  .tabs button{flex-direction:column;font-size:11px}
+  .builder{padding:14px}
+}
+@media print{
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  html,body,body:has(.expanded),main.wrap,.preview,.preview.expanded,.stage,.expanded .stage,#pages{
+    display:block;position:static;background:white;width:100%;max-width:none;min-height:0;height:auto;margin:0;padding:0;overflow:visible;border:none;box-shadow:none;border-radius:0;container-type:normal
+  }
+  .site-head,.builder,.preview-head,.tabs,.nav-btn,dialog,#toast{display:none!important}
+  .paper,.paper.current{display:block;width:100%;border-radius:0;box-shadow:none;break-inside:avoid;break-after:page}
+  .paper:last-child{break-after:auto}
+}
+</style>
+<style id="page-size">@page{size:A4 portrait;margin:0}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9a2.85 2.85 0 1 1 4.4 2.4c-1.1.7-1.6 1.2-1.6 2.2m0 3h.01"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M17 11.5h1"/><rect x="6" y="14" width="12" height="7" rx="1"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h3m4 0h11M3 17h11m4 0h3"/><circle cx="8" cy="7" r="2.3"/><circle cx="16" cy="17" r="2.3"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10A8.6 8.6 0 1 1 5 17"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 3.5C11.4 10 12 11 18.5 12.5 12 14 11.4 15 10 21.5 8.6 15 8 14 1.5 12.5 8 11 8.6 10 10 3.5Z"/><path d="M19 2v6m-3-3h6m-2 12v4m-2-2h4"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M8.5 11h7m-7 5h5"/><rect x="9" y="2" width="6" height="5" rx="1.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="8.6" cy="5.9" rx="2.45" ry="3.6" transform="rotate(-13 8.6 5.9)"/><ellipse cx="15.5" cy="5.9" rx="2.45" ry="3.6" transform="rotate(13 15.5 5.9)"/><ellipse cx="3.5" cy="11.3" rx="2.2" ry="3.2" transform="rotate(-24 3.5 11.3)"/><ellipse cx="20.5" cy="11.3" rx="2.2" ry="3.2" transform="rotate(24 20.5 11.3)"/><path d="M5 17c.9-2 3.6-6 7-6s6 4 7 6c1.2 3-1 5.3-4 4.2-2-.7-4-.7-6 0-3 1.1-5.3-1.2-4-4.2"/></g></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6"/></symbol>
+  <symbol id="i-level" viewBox="0 0 24 24"><path d="M4 20v-4m5 4v-8m5 8V8m5 12V4" stroke-width="3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9h.01"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2q2 0 4-3M15 8q2-2 4-2h2m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-letters" viewBox="0 0 24 24"><path d="m2 18 5.5-13h1L14 18M4.3 13h7.4M16 18h6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16Zm12-16 4 4M4 16l4 4"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="6" width="14" height="15" rx="2.5" transform="rotate(10 14 13)"/><path d="M12 3 4 4.5A2 2 0 0 0 2.3 7l1.4 9"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="m2 6 1.5 1.5L6 4.7M10 6h11M2 12l1.5 1.5L6 10.7M10 12h11M2 18l1.5 1.5L6 16.7M10 18h11"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.2 6.4 7 .9-5.1 5 1.2 7L12 18l-6.3 3.3 1.2-7-5.1-5 7-.9Z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 8C3 3 1 14 7 21c1.5 1.6 3.5-.2 5-.2s3.5 1.8 5 .2C23 14 21 3 12 8Zm0-1q0-5 5-5-1 4-5 5ZM9 2q3 2 3 6"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M6 18C-2 4 15 6 20 2c3 18-7 21-14 16Zm9-9L3 21"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 2 5 11h3l-5 7h18l-5-7h3Zm0 16v4"/></symbol>
+</defs>
+</svg>
+<header class="site-head">
+  <div class="wrap">
+    <h1 class="brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#006e69" d="M2 13q1-2 4-1l18 6 18-6q4-1 4 2v24q0 2-3 2-10 0-19 5-8-5-19-5-3 0-3-3Z"/>
+        <path fill="#fff" stroke="white" stroke-width="3" stroke-linejoin="round" d="M7 7q10 0 17 6 7-6 17-6v28q-10 0-17 6-7-6-17-6Z"/>
+        <path fill="#04998e" d="M6 6q9 0 17 6v27q-8-6-17-6Z"/>
+        <path fill="#00afa0" d="M25 12q5-4 12-5l5 6v20q-9 0-17 6Z"/>
+        <path fill="white" d="m12 16 2.8 1 1.9 8 1.8-5.9 2.6 1-3.3 9.4-2.6-1Z"/>
+        <path d="M39 0q1.7 8 9 9-7.6 1.8-9 9-1.9-7.6-9-9 7.6-2 9-9Z" fill="#ffb721" stroke="#fff" stroke-width="1.2"/>
+      </svg>
+      <span>WordList <span>Week Pack</span></span>
+    </h1>
+    <div class="tools">
+      <button id="help" aria-label="How it works"><svg class="icon"><use href="#i-help"/></svg><span>How it works</span></button>
+      <button class="primary" id="print"><svg class="icon"><use href="#i-print"/></svg>Print / Save PDF</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel builder" aria-labelledby="builder-title">
+    <div class="row">
+      <h2 id="builder-title"><svg class="icon"><use href="#i-sliders"/></svg>Pack builder</h2>
+      <button id="reset" class="subtle"><svg class="icon"><use href="#i-reset"/></svg>Reset</button>
+    </div>
+    <div class="mode" role="group" aria-label="Word source">
+      <button id="ai" aria-pressed="true"><svg class="icon"><use href="#i-ai"/></svg>AI generator</button>
+      <button id="paste" aria-pressed="false"><svg class="icon"><use href="#i-paste"/></svg>Paste words</button>
+    </div>
+    <div id="generator">
+      <div class="fields">
+        <label>Year level
+          <span class="select"><select id="year"><option>Year 1–2</option><option selected>Year 3–4</option><option>Year 5–6</option><option>Year 7–8</option></select><svg class="icon"><use href="#i-down"/></svg></span>
+        </label>
+        <label>Theme
+          <span class="select"><svg class="icon lead"><use id="theme-icon" href="#i-paw"/></svg><select id="theme"><option>Animals</option><option>Space</option><option>Food</option><option>Nature</option><option>School</option><option>Christmas</option></select><svg class="icon"><use href="#i-down"/></svg></span>
+        </label>
+      </div>
+      <div class="count-field">
+        <div class="label" id="count-label">Word count</div>
+        <div role="group" class="count" aria-labelledby="count-label">
+          <button aria-pressed="false">8</button><button aria-pressed="true">12</button><button aria-pressed="false">16</button>
+        </div>
+      </div>
+      <button id="generate" class="gold"><svg class="icon"><use href="#i-ai"/></svg><span aria-live="polite">Generate words with AI</span></button>
+      <p class="hint ai-hint"><svg class="icon"><use href="#i-info"/></svg>AI-generated word lists for your year level and theme.</p>
+    </div>
+    <div class="words-field">
+      <div class="row"><label for="words">Your words</label><div class="word-tools"><span id="total" class="badge" aria-live="polite"></span><button id="clear" class="subtle">Clear</button></div></div>
+      <textarea id="words" aria-describedby="hint" placeholder="Type or paste up to 16 words here…" spellcheck="false"></textarea>
+      <p id="hint" class="hint" aria-live="polite">Separate words with commas or new lines.</p>
+    </div>
+    <div class="fields settings">
+      <label>Paper size
+        <span class="select"><svg class="icon lead"><use href="#i-file"/></svg><select id="size"><option>A4</option><option>Letter</option></select><svg class="icon"><use href="#i-down"/></svg></span>
+      </label>
+      <label>Difficulty
+        <span class="select"><svg class="icon lead"><use href="#i-level"/></svg><select id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select><svg class="icon"><use href="#i-down"/></svg></span>
+      </label>
+    </div>
+    <button id="make" class="primary">Generate pack<svg class="icon"><use href="#i-arrow"/></svg></button>
+  </section>
+  <section class="panel preview" id="preview" aria-labelledby="preview-title">
+    <div class="row preview-head">
+      <h2 id="preview-title">Pack preview <span class="badge">6 pages</span></h2>
+      <div class="preview-tools">
+        <button class="switch" role="switch" id="answers" aria-checked="false" title="Show answers in the preview and printed pack"><span class="track"></span>Answer key</button>
+        <span class="divider"></span>
+        <button class="plain" id="expand" aria-label="Expand preview" title="Expand preview"><svg class="icon"><use href="#i-expand"/></svg></button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Activities" id="tabs"></div>
+    <div class="stage">
+      <button class="nav-btn" id="prev" aria-label="Previous worksheet"><svg class="icon"><use href="#i-left"/></svg></button>
+      <div id="pages"></div>
+      <button class="nav-btn" id="next" aria-label="Next worksheet"><svg class="icon"><use href="#i-right"/></svg></button>
+    </div>
+  </section>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="row"><h2 id="guide-title">How it works</h2><button class="plain" aria-label="Close" onclick="this.closest('dialog').close()"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <ol>
+    <li><b>Choose your words.</b> Generate a themed list or paste up to 16 words. Edit the list as needed. Repeated words count once.</li>
+    <li><b>Build your pack.</b> Choose paper size and difficulty, then select Generate pack. Higher difficulty adds more filler letters, mixes up more letters and hides more clues.</li>
+    <li><b>Review all six activities.</b> Use the tabs or arrows to change pages. Turn on Answer key to reveal solutions for the puzzles and spelling test.</li>
+    <li><b>Print or save a PDF.</b> The printout follows the answer key switch. Leave it off for student copies. Match the paper size in the print window.</li>
+  </ol>
+  <p>AI generation sends only your year level, theme and word count. If AI is unavailable, the app uses built-in words. Words you type or paste stay in your browser.</p>
+  <button class="primary" onclick="this.closest('dialog').close()">Got it</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+
+// Each theme follows the year selector, from Year 1–2 through Year 7–8.
+const banks = {
+  Animals: [
+    'cat dog pig hen cow duck frog fish bat bee ant fox rat bear bird goat sheep lamb horse mouse hare crab seal owl snail worm',
+    'rabbit tiger monkey dolphin turtle koala panda zebra giraffe lion penguin parrot spider lizard kitten puppy whale shark donkey camel badger eagle otter squirrel snake kangaroo',
+    'platypus echidna elephant octopus crocodile meerkat butterfly leopard pelican flamingo tortoise gorilla penguin possum cheetah buffalo ostrich walrus wombat porcupine jellyfish seahorse dragonfly chameleon scorpion wallaby',
+    'amphibian vertebrate camouflage migration nocturnal predator scavenger marsupial carnivore herbivore omnivore invertebrate hibernation mammal reptile endangered habitat biodiversity exoskeleton pollinator territorial adaptation echolocation metamorphosis crustacean primate'
+  ],
+  Space: [
+    'sun moon star sky light dark day night rock dust fire ice red blue hot cold air fly land ship Earth ring spin far glow Mars',
+    'planet rocket orbit comet meteor galaxy Saturn Venus Jupiter Neptune astronaut shuttle crater launch alien helmet gravity shadow solar lunar eclipse space travel rings surface sunrise',
+    'asteroid telescope satellite universe atmosphere Mercury Uranus constellation exploration rotation mission capsule astronaut spacecraft gravity oxygen eclipse horizon orbit radiation meteorite galaxy distance compass solar discovery',
+    'astronomy cosmology supernova nebula observatory equinox solstice elliptical trajectory propulsion vacuum magnitude hemisphere gravitational constellation interstellar luminosity parallax asteroid meteoroid satellite spectrum redshift pulsar exoplanet ultraviolet'
+  ],
+  Food: [
+    'apple egg pear plum jam milk cake rice pie corn pea nut bread bean fish meat ham soup cheese chip toast lime salt bun grape peach',
+    'carrot banana apple orange tomato potato cherry melon lemon chicken cheese butter yoghurt sandwich pasta salad pizza pumpkin biscuit onion pepper cereal honey muffin pancake coconut',
+    'avocado broccoli cucumber pineapple apricot lettuce spinach cabbage chocolate yoghurt mushroom spaghetti cauliflower raspberry omelette cinnamon sausage almond seafood sandwich ingredient recipe breakfast dessert delicious nutrition',
+    'carbohydrate protein mineral vitamin fibre cholesterol glucose metabolism nutritious ingredient fermentation cuisine vegetarian seasoning preservative antioxidant saturated marinade digestion organic calcium allergen hydration appetite culinary pasteurisation'
+  ],
+  Nature: [
+    'tree leaf sun rain snow wind sky hill rock sea lake mud sand pond grass seed flower bush cloud star moon root twig nest shell wave',
+    'forest ocean river valley mountain beach stream island jungle meadow garden waterfall thunder rainbow weather blossom branch pebble breeze sunlight desert volcano season shadow acorn autumn',
+    'rainforest glacier canyon waterfall habitat erosion climate environment drought flood lightning cyclone earthquake volcano wilderness wetland evergreen mangrove ecosystem coastline pollution wildlife seedling landscape mineral tropical',
+    'biodiversity conservation photosynthesis ecosystem atmosphere evaporation condensation precipitation sustainability deforestation renewable erosion sedimentary extinction adaptation camouflage geothermal vegetation pollination resilience habitat decomposition equator tectonic wilderness groundwater coral'
+  ],
+  School: [
+    'book pen desk bag bell bus class read write sum art draw play sing lunch map glue ruler paint page chair ball maths friend clock school',
+    'pencil eraser teacher student classroom lesson library reading spelling science music recess playground homework uniform laptop notebook marker paper problem answer number project story sport assembly',
+    'dictionary timetable experiment geography history language fraction decimal paragraph grammar punctuation multiplication division algebra research assignment presentation literature calculator laboratory orchestra competition principal education attendance excursion',
+    'curriculum assessment hypothesis analysis evidence conclusion interpretation bibliography plagiarism equation geometry mathematics vocabulary persuasive comprehension argument technique experiment observation evaluation independent collaboration scholarship literature secondary revision'
+  ],
+  Christmas: [
+    'tree star bell gift red green snow song card toy elf hat cake pie light joy wish box bow Santa sock sled gold shop wrap feast',
+    'present reindeer stocking sleigh candle ribbon sparkle winter snowman gingerbread holiday angel family carol wreath chimney cookie jolly merry lights tinsel Santa candy turkey Christmas festive',
+    'celebration decoration ornament snowflake mistletoe gingerbread tradition Christmas stocking calendar pudding fireplace surprise wrapping workshop invitation gathering generous kindness sparkle carolling chimney reindeer peppermint wreath nutcracker',
+    'festivities tradition generosity gratitude celebration evergreen poinsettia mistletoe decoration anticipation community charity goodwill hospitality seasonal reunion handmade ornament illuminated commemorative frankincense nativity spectacular reflection remembrance advent'
+  ]
+};
+
+const byId = id => document.getElementById(id);
+const wordsField = byId('words');
+const pages = byId('pages');
+const tabs = byId('tabs');
+const preview = byId('preview');
+const themeIcons = {Animals:'paw', Space:'star', Food:'apple', Nature:'leaf', School:'pen', Christmas:'tree'};
+const countButtons = document.querySelectorAll('.count button');
+const originalHint = byId('hint').textContent;
+const wordPattern = /^\p{L}+(?:['’-]\p{L}+)*$/u;
+const generateButton = byId('generate');
+
+let pageIndex = 0;
+let toastTimer;
+let generation;
+let drafts = {ai:'', paste:''};
+let source = 'ai';
+
+function toast(message) {
+  clearTimeout(toastTimer);
+  byId('toast').textContent = message;
+  byId('toast').hidden = false;
+  toastTimer = setTimeout(() => { byId('toast').hidden = true; }, 2600);
+}
+
+function shuffled(values) {
+  const result = [...values];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+function selectCount(count) {
+  for (const button of countButtons) {
+    button.setAttribute('aria-pressed', Number(button.textContent) === count);
+  }
+}
+
+function selectedCount() {
+  return Number(document.querySelector('.count [aria-pressed=true]').textContent);
+}
+
+function useBuiltInWords() {
+  const bank = banks[byId('theme').value][byId('year').selectedIndex];
+  wordsField.value = shuffled(bank.split(' ')).slice(0, selectedCount()).join(', ');
+  updateWords();
+}
+
+function setGenerating(busy) {
+  generateButton.disabled = busy;
+  generateButton.querySelector('span').textContent = busy ? 'Generating...' : 'Generate words with AI';
+}
+
+// Discard a pending result if the user edits the list or changes the request.
+function cancelGeneration() {
+  if (!generation) return;
+  generation.abort();
+  generation = null;
+  setGenerating(false);
+}
+
+async function generateWords() {
+  const level = byId('year').value;
+  const theme = byId('theme').value;
+  const count = selectedCount();
+  const controller = new AbortController();
+  generation = controller;
+  setGenerating(true);
+  const timeout = setTimeout(() => controller.abort(), 95000);
+  try {
+    const response = await fetch('/api/words', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({level, theme, count}),
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error('Generation unavailable');
+    const {words} = await response.json();
+    if (generation !== controller) return;
+    if (!Array.isArray(words) || words.length !== count ||
+        !words.every(word => typeof word === 'string' && word.length >= 2 &&
+          word.length <= 20 && wordPattern.test(word))) throw new Error('Invalid word list');
+    wordsField.value = words.join(', ');
+    if (updateWords()?.length !== count) throw new Error('Incomplete word list');
+    toast('Word list ready. Edit it or generate your pack.');
+  } catch {
+    if (generation !== controller) return;
+    useBuiltInWords();
+    toast('AI unavailable - used built-in words');
+  } finally {
+    clearTimeout(timeout);
+    if (generation === controller) {
+      generation = null;
+      setGenerating(false);
+    }
+  }
+}
+
+function switchSource(next) {
+  cancelGeneration();
+  drafts[source] = wordsField.value;
+  source = next;
+  for (const id of ['ai', 'paste']) byId(id).setAttribute('aria-pressed', id === source);
+  byId('generator').hidden = source === 'paste';
+  wordsField.value = drafts[source];
+  updateWords();
+}
+
+// Only letters and internal apostrophes or hyphens can enter the worksheet templates.
+function updateWords(requireWords = false) {
+  const unique = new Map();
+  let error = '';
+  for (const word of wordsField.value.normalize().split(/[,;\s]+/)) {
+    if (!word) continue;
+    if (!wordPattern.test(word)) {
+      error = 'Use letters, with apostrophes or hyphens inside words.';
+      continue;
+    }
+    const key = word.toLowerCase().replaceAll('’', "'");
+    if (!unique.has(key)) unique.set(key, word);
+    if ([...word.toUpperCase()].length > 32) error = 'Use words of up to 32 letters to fit the page.';
+  }
+  const count = unique.size;
+  if (count > 16) error = 'Remove ' + (count - 16) + ' to fit the 16-word limit.';
+  if (!error && requireWords && !count) error = 'Enter or generate at least one word.';
+  byId('total').textContent = count + (count === 1 ? ' word' : ' words');
+  byId('hint').textContent = error || originalHint;
+  byId('hint').classList.toggle('error', !!error);
+  wordsField.setAttribute('aria-invalid', !!error);
+  return error ? null : [...unique.values()];
+}
+
+const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const lettersOnly = word => [...word.toUpperCase().replace(/['’-]/g, '')];
+
+function placeWord(grid, size, word, across) {
+  const step = across ? 1 : size;
+  const starts = size - word.length + 1;
+  // Sample valid starting positions without replacement, allowing matching crossings.
+  for (const n of shuffled(Array.from({length: size * starts}, (_, i) => i))) {
+    const line = Math.floor(n / starts);
+    const offset = n % starts;
+    const start = across ? line * size + offset : offset * size + line;
+    const positions = word.map((_, i) => start + i * step);
+    if (positions.every(p => grid[p])) continue;
+    if (positions.some((p, i) => grid[p] && grid[p] !== word[i])) continue;
+    positions.forEach((p, i) => { grid[p] = word[i]; });
+    return true;
+  }
+  return false;
+}
+
+function makeGrid(words, difficulty) {
+  const targets = shuffled(words.map(lettersOnly)).sort((a, b) => b.length - a.length);
+  const total = targets.reduce((sum, word) => sum + word.length, 0);
+  let size = Math.max(8, targets[0].length, Math.ceil(Math.sqrt(total * 1.6))) + 2 * difficulty;
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const grid = Array(size * size).fill('');
+    const horizontal = Math.random() < 0.5;
+    const complete = targets.every((word, i) => {
+      const across = i % 2 === 0 ? horizontal : !horizontal;
+      return placeWord(grid, size, word, across) || placeWord(grid, size, word, !across);
+    });
+    if (complete) return {size, grid};
+    if (attempt % 2 === 1) size++;
+  }
+  // Even 16 long words with no shared letters can always fit on distinct lines.
+  size = Math.max(size, targets.length);
+  const grid = Array(size * size).fill('');
+  const lines = shuffled(Array.from({length: size}, (_, i) => i));
+  const across = Math.random() < 0.5;
+  targets.forEach((word, i) => {
+    const offset = Math.floor(Math.random() * (size - word.length + 1));
+    word.forEach((letter, j) => {
+      const p = across ? lines[i] * size + offset + j : (offset + j) * size + lines[i];
+      grid[p] = letter;
+    });
+  });
+  return {size, grid};
+}
+
+// Measure in font-relative units so the same text fits on screen and in print.
+const measure = document.createElement('canvas').getContext?.('2d');
+function fit(text, width, max, font = 'bold 100px Arial') {
+  if (!measure) return Math.min(max, width / text.length).toFixed(2) + 'cqw';
+  measure.font = font;
+  return Math.min(max, width * 100 / measure.measureText(text).width).toFixed(2) + 'cqw';
+}
+
+function wordSearch(words, difficulty) {
+  const {size, grid} = makeGrid(words, difficulty);
+  const cells = grid.map(letter => letter
+    ? '<span class="found">' + letter + '</span>'
+    : '<span>' + alphabet[Math.floor(Math.random() * 26)] + '</span>');
+  const bank = words.map(word => {
+    const fontSize = fit(word, 16.2, 2.45, '600 100px system-ui');
+    return `<span style="font-size:${fontSize}">${word}</span>`;
+  });
+  return `<div class="puzzle" style="--size:${size}">${cells.join('')}</div>
+          <div class="bank">${bank.join('')}</div>`;
+}
+
+function letterPositions(chars) {
+  return chars.map((_, i) => i).filter(i => /\p{L}/u.test(chars[i]));
+}
+
+function scramble(word, difficulty) {
+  const chars = [...word];
+  const positions = shuffled(letterPositions(chars));
+  const count = Math.max(2, Math.ceil(positions.length * [0.5, 0.75, 1][difficulty]));
+  // Always select two distinct letters if a different spelling is possible.
+  const different = positions.findIndex(i => chars[i] !== chars[positions[0]]);
+  if (different < 0) return word;
+  [positions[1], positions[different]] = [positions[different], positions[1]];
+  const chosen = positions.slice(0, count);
+  const letters = chosen.map(i => chars[i]);
+  let best = letters.slice(1).concat(letters[0]);
+  const changes = order => order.filter((letter, i) => letter !== letters[i]).length;
+  for (let i = 0; i < 10 && changes(best) < chosen.length; i++) {
+    const candidate = shuffled(letters);
+    if (changes(candidate) > changes(best)) best = candidate;
+  }
+  chosen.forEach((p, i) => { chars[p] = best[i]; });
+  return chars.join('');
+}
+
+function missingLetters(word, difficulty) {
+  const chars = [...word];
+  const positions = shuffled(letterPositions(chars));
+  const count = Math.max(1, Math.floor(positions.length * [0.25, 0.5, 0.75][difficulty]));
+  for (const p of positions.slice(0, count)) chars[p] = '_';
+  return chars.join(' ');
+}
+
+function answerLine(word) {
+  return `<div class="line"><span class="solution" style="font-size:${fit(word, 33, 3.2, '600 100px Arial')}">${word}</span></div>`;
+}
+
+function exercises(words, difficulty, transform) {
+  return words.map((word, i) => {
+    const clue = transform(word, difficulty);
+    return `<div class="exercise">
+      <div class="prompt"><span class="num">${i + 1}.</span><span style="font-size:${fit(clue, 33, 3.2)}">${clue}</span></div>
+      ${answerLine(word)}
+    </div>`;
+  }).join('');
+}
+
+function traces(words) {
+  const max = Math.min(6, 52 / Math.ceil(words.length / 2));
+  return words.map(word =>
+    `<div class="trace" style="font-size:${fit(word, 39, max, '100px Arial')}">${word}</div>`
+  ).join('');
+}
+
+function flashcards(words) {
+  const cards = words.map(word =>
+    `<div class="card" style="font-size:${fit(word, 38, 4, '700 100px system-ui')}">${word}</div>`
+  );
+  if (words.length % 2) cards.push('<div aria-hidden="true"></div>');
+  return cards.join('');
+}
+
+function spellingTest(words) {
+  return words.map((word, i) =>
+    `<div class="test-row"><span class="num">${i + 1}.</span>${answerLine(word)}</div>`
+  ).join('');
+}
+
+const activities = [
+  {tab:'Word search', title:'Word Search', icon:'grid', render:wordSearch,
+    instruction:'Find and tick each word. Look across (→) and down (↓).'},
+  {tab:'Scramble', title:'Word Scramble', icon:'shuffle', layout:'lines',
+    render:(words, level) => exercises(words, level, scramble),
+    instruction:'Unscramble the letters and write each word on the line.'},
+  {tab:'Missing letters', title:'Missing Letters', icon:'letters', layout:'lines',
+    render:(words, level) => exercises(words, level, missingLetters),
+    instruction:'Fill in the missing letters, then write the whole word.'},
+  {tab:'Tracing', title:'Word Tracing', icon:'pen', layout:'traces', render:traces,
+    instruction:'Trace each word carefully. Say the letters as you write.'},
+  {tab:'Flashcards', title:'Flashcards', icon:'cards', layout:'cards', render:flashcards,
+    instruction:'Cut along the dashed lines. Read, cover and spell each word.'},
+  {tab:'Spelling test', title:'Spelling Test', icon:'list', layout:'lines', render:spellingTest,
+    instruction:'Listen to each word and write it on the numbered line.'}
+];
+
+const artwork = `<svg class="art" viewBox="0 0 220 166" aria-hidden="true">
+  <path fill="#e1f7f2" d="M50 105C23 64 72 37 109 44S168 5 194 47s-10 88-57 89-67 2-87-31Z"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 132c40-31 67-16 40 3s27 22 49-1" stroke="#009a8d" stroke-width="4" fill="none"/>
+    <path fill="#ffbf40" d="M46 32q3 17 18 19-15 3-18 19-3-16-18-19 15-2 18-19m141 64q2 13 14 15-12 2-14 15-2-13-14-15 12-2 14-15"/>
+    <path stroke="#00a599" stroke-width="4" d="M102 31l-3-13m16 15 5-11M90 38l-9-7m70 94 7 9m-18-5-1 10"/>
+    <g transform="translate(97 137) rotate(-55)" stroke="#214650" stroke-width="3.2">
+      <path fill="#ff9383" d="M108-21h22q14 0 14 14V7q0 14-14 14h-22Z"/>
+      <path fill="#ffe1b0" d="M0 0 31-21v42Z"/>
+      <path fill="#214650" d="M0 0 11-7v14Z"/>
+      <path fill="#ffca45" d="M31-21h78v42H31q-9-5 0-12-9-9 0-17-9-6 0-13Z"/>
+      <path stroke="none" fill="#ffad22" d="M31 9h77v10H31q-6-4 0-10"/>
+      <path stroke="#fff3b6" stroke-width="4" d="M38-14h54"/>
+      <rect fill="#72d5c7" x="101" y="-22" width="15" height="44" rx="3"/>
+      <g transform="translate(66 2) rotate(55)" fill="#214650">
+        <circle cx="-10" cy="-4" r="1.5"/><circle cx="10" cy="-4" r="1.5"/>
+        <path d="M-5 3q5 7 10 0" fill="none"/>
+      </g>
+    </g>
+  </g>
+</svg>`;
+
+function icon(name) {
+  return `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+}
+
+function worksheet(activity, i, words, difficulty) {
+  const content = activity.render(words, difficulty);
+  const key = activity.layout === 'lines' || activity.render === wordSearch;
+  const instruction = i === 0 && words.some(word => /['’-]/.test(word))
+    ? 'Look across (→) and down (↓). Skip apostrophes and hyphens.'
+    : activity.instruction;
+  return `<section class="paper${words.length > 12 ? ' compact' : ''}" role="tabpanel" id="page-${i}" aria-labelledby="tab-${i}">
+    <div class="sheet">
+      <div class="sheet-head">
+        ${artwork}
+        <div class="kicker">${icon(activity.icon)} WordList Week Pack
+          ${key ? '<span class="key-tag">Answer key</span>' : ''}
+        </div>
+        <h3 class="${activity.title.length > 12 ? 'long' : ''}">${activity.title}
+          <svg class="underline" viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#ffbf40" d="M1 8Q60-5 156 4Q163 7 157 10Q83 5 4 12Q0 12 1 8"/>
+          </svg>
+        </h3>
+        <div class="identity"><span>Name</span><span>Date</span></div>
+      </div>
+      <p class="instruction">${instruction}</p>
+      <div class="activity">${activity.layout
+        ? `<div class="${activity.layout}" style="--rows:${Math.ceil(words.length / 2)}">${content}</div>`
+        : content}</div>
+      <div class="sheet-foot"><span>${words.length} ${words.length === 1 ? 'word' : 'words'} · ${byId('difficulty').value}</span>
+        <span>Page ${i + 1} of ${activities.length}</span></div>
+    </div>
+  </section>`;
+}
+
+function showPage(index) {
+  pageIndex = (index + activities.length) % activities.length;
+  activities.forEach((_, i) => {
+    const active = i === pageIndex;
+    const tab = byId('tab-' + i);
+    tab.setAttribute('aria-selected', active);
+    tab.tabIndex = active ? 0 : -1;
+    byId('page-' + i).classList.toggle('current', active);
+  });
+}
+
+function setPaper() {
+  const letter = byId('size').value === 'Letter';
+  pages.classList.toggle('letter', letter);
+  byId('page-size').textContent = `@page{size:${letter ? 'letter' : 'A4'} portrait;margin:0}`;
+}
+
+function setAnswers(show) {
+  byId('answers').setAttribute('aria-checked', show);
+  pages.classList.toggle('show-key', show);
+}
+
+function makePack(announce = true) {
+  const words = updateWords(true);
+  if (!words) {
+    wordsField.focus();
+    return;
+  }
+  const difficulty = byId('difficulty').selectedIndex;
+  setPaper();
+  pages.innerHTML = activities.map((activity, i) => worksheet(activity, i, words, difficulty)).join('');
+  showPage(0);
+  if (announce) {
+    toast('Your 6-page pack is ready.');
+    if (window.matchMedia('(max-width:900px)').matches) preview.scrollIntoView({block:'start'});
+  }
+}
+
+function expandPreview(expanded) {
+  preview.classList.toggle('expanded', expanded);
+  document.querySelector('.builder').inert = expanded;
+  document.querySelector('.site-head').inert = expanded;
+  const button = byId('expand');
+  button.title = expanded ? 'Close expanded preview' : 'Expand preview';
+  button.setAttribute('aria-label', button.title);
+  button.innerHTML = icon(expanded ? 'close' : 'expand');
+  preview.scrollTop = 0;
+  button.focus({preventScroll:true});
+}
+
+function updateThemeIcon() {
+  byId('theme-icon').setAttribute('href', '#i-' + themeIcons[byId('theme').value]);
+}
+
+function reset() {
+  byId('year').selectedIndex = 1;
+  byId('theme').selectedIndex = 0;
+  byId('size').selectedIndex = 0;
+  byId('difficulty').selectedIndex = 1;
+  selectCount(12);
+  updateThemeIcon();
+  switchSource('ai');
+  drafts = {ai:'', paste:''};
+  useBuiltInWords();
+  setAnswers(false);
+  makePack(false);
+}
+
+tabs.innerHTML = activities.map((activity, i) =>
+  `<button role="tab" id="tab-${i}" aria-controls="page-${i}">${icon(activity.icon)}${activity.tab}</button>`
+).join('');
+activities.forEach((_, i) => {
+  byId('tab-' + i).addEventListener('click', () => showPage(i));
+});
+tabs.addEventListener('keydown', event => {
+  const destinations = {ArrowLeft:pageIndex - 1, ArrowRight:pageIndex + 1, Home:0, End:activities.length - 1};
+  if (!Object.hasOwn(destinations, event.key)) return;
+  event.preventDefault();
+  showPage(destinations[event.key]);
+  byId('tab-' + pageIndex).focus();
+});
+byId('prev').addEventListener('click', () => showPage(pageIndex - 1));
+byId('next').addEventListener('click', () => showPage(pageIndex + 1));
+byId('answers').addEventListener('click', () => setAnswers(!pages.classList.contains('show-key')));
+byId('expand').addEventListener('click', () => expandPreview(!preview.classList.contains('expanded')));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && preview.classList.contains('expanded')) expandPreview(false);
+});
+byId('help').addEventListener('click', () => byId('guide').showModal());
+byId('print').addEventListener('click', () => window.print());
+byId('ai').addEventListener('click', () => switchSource('ai'));
+byId('paste').addEventListener('click', () => {
+  switchSource('paste');
+  wordsField.focus();
+});
+byId('theme').addEventListener('change', updateThemeIcon);
+byId('theme').addEventListener('change', cancelGeneration);
+byId('year').addEventListener('change', cancelGeneration);
+for (const button of countButtons) {
+  button.addEventListener('click', cancelGeneration);
+  button.addEventListener('click', () => selectCount(Number(button.textContent)));
+}
+generateButton.addEventListener('click', generateWords);
+wordsField.addEventListener('input', cancelGeneration);
+wordsField.addEventListener('input', () => updateWords());
+byId('clear').addEventListener('click', () => {
+  cancelGeneration();
+  wordsField.value = '';
+  updateWords();
+  wordsField.focus();
+});
+byId('size').addEventListener('change', setPaper);
+byId('make').addEventListener('click', () => makePack());
+byId('reset').addEventListener('click', () => {
+  reset();
+  toast('Pack reset to the default settings.');
+});
+reset();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[Unit]
+Description=WordList Week Pack
+After=network.target
+
+[Service]
+User=root
+WorkingDirectory=/opt/wordlist-week-pack
+Environment=PORT=18891
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 /opt/wordlist-week-pack/server.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
