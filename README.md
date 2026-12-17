@@ -2,6 +2,10 @@
 
 Turn one spelling list into six printable worksheets for Years 1–8. Choose a theme or paste your own words, then preview the pack and print or save it as a PDF.
 
+**Live demo:** [wordlist.9l.nz](https://wordlist.9l.nz)
+
+![WordList Week Pack screenshot](docs/screenshot-home.png)
+
 ```text
 Year + theme + count --> Python server --> Codex CLI (Muse)
                                                 |
